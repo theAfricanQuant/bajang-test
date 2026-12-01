@@ -1,0 +1,2121 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bàjāng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Bàjāng Design System Tokens & Component Library (Shared)
+   Source of truth: design-system/design-system.html
+   Dark Mode: 12 · Midnight Warm | Light Mode: 11 · Ocean Teal
+   ========================================================= */
+
+:root {
+  --font-display: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 5 Text Styles Only (Standard Scale: 32 / 22 / 18 / 16 / 13) */
+  --text-display-size: 32px;
+  --text-display-lh: 1.15;
+  --text-display-wt: 700;
+
+  --text-heading-size: 22px;
+  --text-heading-lh: 1.25;
+  --text-heading-wt: 600;
+
+  --text-subheading-size: 18px;
+  --text-subheading-lh: 1.35;
+  --text-subheading-wt: 600;
+
+  --text-body-size: 16px;
+  --text-body-lh: 1.5;
+  --text-body-wt: 400;
+
+  --text-caption-size: 13px;
+  --text-caption-lh: 1.4;
+  --text-caption-wt: 500;
+
+  /* 4-Point Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Standard Density */
+  --card-padding: var(--space-4);
+  --row-gap: var(--space-2);
+  --section-gap: var(--space-6);
+
+  /* Soft Shape (Nested Shrink) */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
+  /* Accessibility */
+  --tap-min: 44px;
+}
+
+/* Dark Palette: 12 · Midnight Warm (Default) */
+:root,
+:root[data-mode="dark"] {
+  --color-bg: #0F0E0C;
+  --color-surface: #1A1815;
+  --color-surface-subtle: #25221D;
+  --color-border: #2E2A25;
+  --color-border-strong: #756E63;
+  --color-text: #F5F1EA;
+  --color-text-muted: #A79E90;
+  --color-primary: #E8B24A;
+  --color-primary-hover: #D19A2F;
+  --color-primary-pressed: #B88320;
+  --color-primary-tint: #2D2518;
+  --color-on-primary: #111111;
+  --color-success: #6FBF73;
+  --color-error: #E5736A;
+  --color-on-error: #111111;
+  --color-disabled-bg: #2A2722;
+  --color-disabled-text: #7F786C;
+  --elevation-flat: none;
+  --elevation-lifted: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Light Palette: 11 · Ocean Teal */
+:root[data-mode="light"] {
+  --color-bg: #F4FAFB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #E8F3F5;
+  --color-border: #D8E8EC;
+  --color-border-strong: #7F949B;
+  --color-text: #0F1B1F;
+  --color-text-muted: #4D6169;
+  --color-primary: #0E7490;
+  --color-primary-hover: #0B5A70;
+  --color-primary-pressed: #084556;
+  --color-primary-tint: #E0F2F7;
+  --color-on-primary: #FFFFFF;
+  --color-success: #15803D;
+  --color-error: #BE123C;
+  --color-on-error: #FFFFFF;
+  --color-disabled-bg: #D5E0E3;
+  --color-disabled-text: #5B6C72;
+  --elevation-flat: none;
+  --elevation-lifted: 0 10px 26px rgba(15, 27, 31, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  font-weight: var(--text-body-wt);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Five Type Styles (Nothing Off-Menu) */
+.t-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-lh);
+  font-weight: var(--text-display-wt);
+  letter-spacing: -0.02em;
+}
+
+.t-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-size);
+  line-height: var(--text-heading-lh);
+  font-weight: var(--text-heading-wt);
+  letter-spacing: -0.01em;
+}
+
+.t-subheading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-subheading-size);
+  line-height: var(--text-subheading-lh);
+  font-weight: var(--text-subheading-wt);
+}
+
+.t-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  font-weight: var(--text-body-wt);
+}
+
+.t-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  font-weight: var(--text-caption-wt);
+  color: var(--color-text-muted);
+}
+
+/* App Shell (Responsive Mobile Web) */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-subheading-size);
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+}
+
+.top-nav a[aria-current="page"] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-primary);
+}
+
+.theme-toggle {
+  appearance: none;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-caption-size);
+  cursor: pointer;
+}
+
+.page-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.trace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.trace-bar a {
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-1); }
+.stack-md { display: flex; flex-direction: column; gap: var(--space-2); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* Cards & Data */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding);
+  box-shadow: var(--elevation-flat);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .stat-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bar-track {
+  height: var(--space-2);
+  border-radius: var(--space-1);
+  background: var(--color-surface-subtle);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.bar-fill.is-muted {
+  background: var(--color-border-strong);
+}
+
+/* Tables & List Rows */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table th {
+  font-family: var(--font-display);
+  font-size: var(--text-caption-size);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.list-row:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Choice Radio Cards */
+.choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-min);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.choice-card input {
+  accent-color: var(--color-primary);
+  margin-right: var(--space-2);
+}
+
+/* Buttons (5 variants, 44px min tap target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  border: 1px solid transparent;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-full { width: 100%; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  background: var(--color-primary-pressed);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-subtle);
+}
+
+.btn-tint {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.btn-ghost:hover {
+  background: var(--color-primary-tint);
+}
+
+.btn-destructive {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
+
+/* Inputs (Outlined) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+.input.is-error {
+  border-color: var(--color-error);
+}
+
+.err-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-error);
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+}
+
+/* Semantic Pills & Banners (Always Icon + Word, Never Colour Alone) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  font-weight: 600;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.pill-success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.pill-error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.banner-error {
+  border-color: var(--color-error);
+}
+
+.banner-success {
+  border-color: var(--color-success);
+}
+
+.banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Skeletons (Never Spinners) */
+.skel {
+  height: 16px;
+  border-radius: var(--space-1);
+  background: var(--color-surface-subtle);
+}
+
+.skel-lg {
+  height: 32px;
+  border-radius: var(--space-1);
+  background: var(--color-surface-subtle);
+}
+
+/* Lifted Overlays & Toast */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 60;
+}
+
+.overlay-backdrop.is-open {
+  display: flex;
+}
+
+.overlay-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: var(--elevation-lifted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  background: var(--color-surface);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-card);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--elevation-lifted);
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  z-index: 70;
+  max-width: calc(100vw - 32px);
+}
+
+.toast.is-open {
+  display: inline-flex;
+}
+
+/* Quiet State Switcher Footer Strip (to inspect sibling states) */
+.state-strip {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-control);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.quiet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+/* Full-screen mobile-web user-testing shell (no device frame, no designer chrome) */
+.app-screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-screen.is-active {
+  display: block;
+}
+</style>
+</head>
+<body>
+<main id="app-root">
+<section class="app-screen" id="view-welcome" data-slug="welcome" data-title="Welcome" aria-label="Welcome">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview">Free Preview</a>
+       <a href="#sign-in">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-display">Know your setup odds before you enter around your 9-to-5</h1>
+    <p class="t-body">Bàjāng pairs historical breakout and target extension stats for FX, gold, and indices with a plain rule-following journal, so you hold to TP or SL instead of second-guessing mid-trade.</p>
+    <div class="card stack-md">
+      <h2 class="t-subheading">Built for working traders, not full-time chart watchers</h2>
+      <p class="t-caption">Check 60-day to 5-year session odds in seconds, copy projected levels to your own broker, and compare your execution against the market baseline.</p>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#free-preview">Preview XAUUSD odds free (no account)</a>
+      <a class="btn btn-secondary btn-full" href="#sign-in">Sign in to your account</a>
+    </div>
+    <div class="quiet-row">
+      <span class="t-caption">Ready to unlock all markets? <a href="#create-account">Create an account</a></span>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-sign-in-error" data-slug="sign-in-error" data-title="Login Failed" aria-label="Login Failed">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview">Free Preview</a>
+       <a href="#sign-in" aria-current="page">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-heading">Could not sign you in</h1>
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Email or password did not match</strong>
+        <p class="t-caption">We kept your email address below so you do not have to retype it. Check your password or send a reset link.</p>
+      </div>
+    </div>
+    <form class="card stack-lg" data-target-slug="markets">
+      <div class="field">
+        <label for="sign_in_error__se-email">Email address</label>
+        <input class="input" id="sign_in_error__se-email" type="email" value="dapwol@example.com" required>
+      </div>
+      <div class="field">
+        <label for="sign_in_error__se-pass">Password</label>
+        <input class="input is-error" id="sign_in_error__se-pass" type="password" value="" placeholder="Re-enter your password" required>
+        <span class="err-inline"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>Incorrect password for this account.</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Try signing in again</button>
+    </form>
+    <div class="stack-md">
+      <button type="button" class="btn btn-secondary btn-full" onclick="showToast('sign_in_error__reset-toast','Password reset link sent to dapwol@example.com.')">Send password reset link</button>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#sign-in">Back to sign in</a>
+      <a class="t-caption" href="#welcome">Back to welcome</a>
+    </div>
+  </section>
+</div>
+<div class="toast" id="sign_in_error__reset-toast" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="t-caption" data-toast-msg>Reset sent.</span></div>
+</section>
+
+<section class="app-screen" id="view-sign-in" data-slug="sign-in" data-title="Sign In" aria-label="Sign In">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview">Free Preview</a>
+       <a href="#sign-in" aria-current="page">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Sign in to Bàjāng</h1>
+      <p class="t-caption">Pick up where you left off across markets, filters, trade journal, and alerts.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="markets">
+      <div class="field">
+        <label for="sign_in__si-email">Email address</label>
+        <input class="input" id="sign_in__si-email" type="email" value="dapwol@example.com" required>
+      </div>
+      <div class="field">
+        <label for="sign_in__si-pass">Password</label>
+        <input class="input" id="sign_in__si-pass" type="password" value="••••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#create-account">Create an account</a>
+      <a class="t-caption" href="#free-preview">View free preview</a>
+      <a class="t-caption" href="#welcome">Back to welcome</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-markets-loading" data-slug="markets-loading" data-title="Loading Markets" aria-label="Loading Markets">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading markets">
+    <div class="stack-sm">
+      <div class="skel-lg" style="width:45%;"></div>
+      <div class="skel" style="width:72%;"></div>
+    </div>
+    <div class="stack-md">
+      <div class="card stack-sm"><div class="skel" style="width:40%;"></div><div class="skel" style="width:68%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:44%;"></div><div class="skel" style="width:62%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:36%;"></div><div class="skel" style="width:64%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:42%;"></div><div class="skel" style="width:58%;"></div></div>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#markets">View loaded Markets screen (03)</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-markets" data-slug="markets" data-title="Pick Your Market" aria-label="Pick Your Market">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Pick your market</h1>
+      <p class="t-caption">Choose the instrument you plan to trade around your 9-to-5 session.</p>
+    </div>
+    <form class="stack-md" data-target-slug="setups">
+      <label class="choice-card">
+        <div><input type="radio" name="market" value="XAUUSD" checked><strong>XAUUSD (Gold)</strong><div class="t-caption">London &amp; NY sessions · 5-year history ready</div></div>
+        <span class="pill">Metal</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="market" value="NAS100"><strong>NAS100 (Nasdaq)</strong><div class="t-caption">NY open focus · 5-year history ready</div></div>
+        <span class="pill">Index</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="market" value="EURUSD"><strong>EURUSD</strong><div class="t-caption">London &amp; NY · 5-year history ready</div></div>
+        <span class="pill">FX</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="market" value="US30"><strong>US30 / DAX</strong><div class="t-caption">Europe &amp; US sessions · 3-year history ready</div></div>
+        <span class="pill">Index</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="market" value="BTCUSD"><strong>BTCUSD (Crypto)</strong><div class="t-caption">24h session split · 3-year history ready</div></div>
+        <span class="pill">Crypto</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Choose setup for this market</button>
+    </form>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-setups" data-slug="setups" data-title="Pick a Setup" aria-label="Pick a Setup">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Pick a setup for XAUUSD</h1>
+      <p class="t-caption">Select the session rulebook and historical lookback window.</p>
+    </div>
+    <form class="stack-lg" data-target-slug="breakout-odds">
+      <div class="stack-md">
+        <label class="choice-card">
+          <div><input type="radio" name="setup" value="IB" checked><strong>Initial Balance (12-bar, 5m)</strong><div class="t-caption">First 60 min high/low break and session hold odds</div></div>
+          <span class="pill">IB</span>
+        </label>
+        <label class="choice-card">
+          <div><input type="radio" name="setup" value="ORB"><strong>Opening Range Breakout (ORB)</strong><div class="t-caption">15m or 30m session open break probabilities</div></div>
+          <span class="pill">ORB</span>
+        </label>
+        <label class="choice-card">
+          <div><input type="radio" name="setup" value="AB18"><strong>Al Brooks 18-Bar Setup</strong><div class="t-caption">Early trend vs. trading-range transition stats</div></div>
+          <span class="pill">18-Bar</span>
+        </label>
+      </div>
+      <div class="field">
+        <label for="setups__s04-lb">Lookback period</label>
+        <select class="input" id="setups__s04-lb">
+          <option>Last 3 months (60 trading days)</option>
+          <option selected>Last 6 months (126 trading days)</option>
+          <option>Last 1 year (252 trading days)</option>
+          <option>Multi-year (5 years)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Load historical breakout odds</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#markets">Change market</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-breakout-odds-loading" data-slug="breakout-odds-loading" data-title="Loading Breakout Odds" aria-label="Loading Breakout Odds">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading historical breakout odds">
+    <div class="stack-sm">
+      <div class="skel-lg" style="width:62%;"></div>
+      <div class="skel" style="width:48%;"></div>
+    </div>
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:80%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:80%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:80%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:80%;"></div></div>
+    </div>
+    <div class="card stack-lg">
+      <div class="skel" style="width:45%;"></div>
+      <div class="skel" style="width:92%;"></div>
+      <div class="skel" style="width:86%;"></div>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#breakout-odds">View loaded Breakout Odds (05)</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-breakout-odds" data-slug="breakout-odds" data-title="Historical Breakout Odds" aria-label="Historical Breakout Odds">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <h1 class="t-heading">XAUUSD · Initial Balance (12-bar)</h1>
+        <span class="pill pill-success"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>79% hit 0.5x TP</span>
+      </div>
+      <p class="t-caption">Sample: 126 sessions (6 months · London &amp; NY open) · Updated 2m ago</p>
+    </div>
+
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><span class="t-display">68%</span><span class="t-caption">Single break holds</span></div>
+      <div class="stat-tile"><span class="t-display">32%</span><span class="t-caption">Double break fails</span></div>
+      <div class="stat-tile"><span class="t-display">74%</span><span class="t-caption">IB sets day extreme</span></div>
+      <div class="stat-tile"><span class="t-display">61%</span><span class="t-caption">Bull break closes high</span></div>
+    </div>
+
+    <div class="card stack-lg">
+      <h2 class="t-subheading">Direction breakdown (126 sessions)</h2>
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Upward IB break held to close</span><strong class="t-caption" style="color:var(--color-text);">64% (41 / 64)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:64%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Downward IB break held to close</span><strong class="t-caption" style="color:var(--color-text);">71% (44 / 62)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:71%;"></div></div>
+      </div>
+    </div>
+
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#extensions">Check break &amp; extension multipliers</a>
+      <a class="btn btn-secondary btn-full" href="#filters">Filter by weekday, session &amp; range</a>
+    </div>
+
+    <div class="quiet-row">
+      <a class="t-caption" href="#setups">Change setup</a>
+      <a class="t-caption" href="#trade-log">Compare with my journal</a>
+      <a class="t-caption" href="#set-alert">Set alert on this setup</a>
+    </div>
+
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-free-preview" data-slug="free-preview" data-title="Free Market Preview" aria-label="Free Market Preview">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview" aria-current="page">Free Preview</a>
+       <a href="#sign-in">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Free sample: XAUUSD Initial Balance</h1>
+      <p class="t-caption">60-day read-only preview · London &amp; NY sessions · 12-bar 5m setup</p>
+    </div>
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><span class="t-display">67%</span><span class="t-caption">Single break holds</span></div>
+      <div class="stat-tile"><span class="t-display">78%</span><span class="t-caption">Reaches 0.5x TP</span></div>
+      <div class="stat-tile"><span class="t-display">33%</span><span class="t-caption">Double break</span></div>
+      <div class="stat-tile"><span class="t-display">60</span><span class="t-caption">Sessions tested</span></div>
+    </div>
+    <div class="banner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--color-text-muted)" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Locked in preview</strong>
+        <p class="t-caption">NAS100, EURUSD, US30, BTCUSD, weekday/session condition filters, Personal vs. Market Delta journal, and phone alerts.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#create-account">Create account to unlock all markets</a>
+      <a class="btn btn-ghost btn-full" href="#welcome">Leave preview (back to welcome)</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-create-account" data-slug="create-account" data-title="Create Account" aria-label="Create Account">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview">Free Preview</a>
+       <a href="#sign-in">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Create your Bàjāng account</h1>
+      <p class="t-caption">No broker connection or API key required. You keep placing orders on your own broker.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="onboarding-session">
+      <div class="field">
+        <label for="create_account__ca-email">Email address</label>
+        <input class="input" id="create_account__ca-email" type="email" value="dapwol@example.com" required>
+      </div>
+      <div class="field">
+        <label for="create_account__ca-pass">Create password</label>
+        <input class="input" id="create_account__ca-pass" type="password" value="••••••••••" required>
+        <span class="t-caption">At least 8 characters.</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Continue to session setup</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#sign-in">Already have an account? Sign in</a>
+      <a class="t-caption" href="#free-preview">Back to free preview</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-onboarding-session" data-slug="onboarding-session" data-title="Pick Your Work Session" aria-label="Pick Your Work Session">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#welcome">Bàjāng</a>
+    <nav class="top-nav" aria-label="Signed out navigation">
+      <a href="#free-preview">Free Preview</a>
+       <a href="#sign-in">Sign In</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Which session fits around your day job?</h1>
+      <p class="t-caption">One quick choice so Bàjāng opens straight to your relevant odds. You can change this anytime in Settings.</p>
+    </div>
+    <form class="stack-md" data-target-slug="breakout-odds">
+      <label class="choice-card">
+        <div><input type="radio" name="session" value="london" checked><strong>London Open</strong><div class="t-caption">08:00 to 11:00 London · Popular for FX &amp; Gold</div></div>
+        <span class="pill">Default</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="session" value="ny"><strong>New York Open</strong><div class="t-caption">09:30 to 12:30 NY · Gold, Nasdaq &amp; US30</div></div>
+        <span class="pill">US Open</span>
+      </label>
+      <label class="choice-card">
+        <div><input type="radio" name="session" value="asia"><strong>Asian Session</strong><div class="t-caption">Tokyo open range · Quiet overnight setups</div></div>
+        <span class="pill">Asia</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Open my first XAUUSD odds</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#markets">Pick a different market first</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-data-error" data-slug="data-error" data-title="Not Enough Data" aria-label="Not Enough Data">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-heading">Not enough history to show odds</h1>
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Fewer than 20 clean sessions loaded</strong>
+        <p class="t-caption">Either this instrument lacks clean 5-minute history for your lookback or the market feed timed out. Showing odds on a tiny sample would mislead your trade.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#markets">Pick another market</a>
+      <a class="btn btn-secondary btn-full" href="#setups">Change setup or retry</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-extensions-loading" data-slug="extensions-loading" data-title="Loading Extensions" aria-label="Loading Extensions">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading extension odds">
+    <div class="stack-sm">
+      <div class="skel-lg" style="width:58%;"></div>
+      <div class="skel" style="width:76%;"></div>
+    </div>
+    <div class="card stack-lg">
+      <div class="skel" style="width:84%;"></div>
+      <div class="skel" style="width:66%;"></div>
+      <div class="skel" style="width:44%;"></div>
+      <div class="skel" style="width:52%;"></div>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#extensions">View loaded Extensions (10)</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-extensions" data-slug="extensions" data-title="Break & Extension Odds" aria-label="Break & Extension Odds">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Break &amp; extension odds: XAUUSD IB</h1>
+      <p class="t-caption">How often price reaches 0.5x, 1.0x, or 2.0x of the initial balance range before reversing (126 sessions).</p>
+    </div>
+    <div class="card stack-lg">
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Reaches 0.5x IB extension</span><strong class="t-caption" style="color:var(--color-text);">79% (100 / 126)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:79%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Reaches 1.0x IB extension</span><strong class="t-caption" style="color:var(--color-text);">56% (71 / 126)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:56%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Reaches 2.0x IB extension</span><strong class="t-caption" style="color:var(--color-text);">24% (30 / 126)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:24%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span class="t-body">Fails into opposite break (double break)</span><strong class="t-caption" style="color:var(--color-error);">32% (40 / 126)</strong></div>
+        <div class="bar-track"><div class="bar-fill is-muted" style="width:32%;"></div></div>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#levels">View projected TP &amp; SL levels</a>
+      <button type="button" class="btn btn-secondary btn-full" onclick="toggleModal('extensions__skip-modal', true)">Odds too weak, skip trade</button>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#breakout-odds">Back to breakout odds</a>
+      <a class="t-caption" href="#filters">Narrow with condition filters</a>
+    </div>
+    
+  </section>
+</div>
+
+  <div class="overlay-backdrop" id="extensions__skip-modal" role="dialog" aria-modal="true" aria-labelledby="extensions__skip-h">
+    <div class="overlay-dialog">
+      <h2 class="t-heading" id="extensions__skip-h">Skip this trade?</h2>
+      <p class="t-body">Skipping low-odds days protects your account and keeps you focused on work. Return to Markets without logging an entry.</p>
+      <div class="stack-md">
+        <a class="btn btn-primary btn-full" href="#markets">Yes, skip and return to markets</a>
+        <button type="button" class="btn btn-ghost btn-full" onclick="toggleModal('extensions__skip-modal', false)">Keep reviewing odds</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app-screen" id="view-levels" data-slug="levels" data-title="Projected TP & SL Levels" aria-label="Projected TP & SL Levels">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Projected TP &amp; SL levels</h1>
+      <p class="t-caption">Today's XAUUSD 12-bar IB range: 2648.00 to 2656.00 (width 8.00 pts). Place your bracket order on your own broker.</p>
+    </div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">6M Hit Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Entry (bullish IB break)</td><td><strong class="t-subheading" style="font-family:var(--font-display);">2656.50</strong></td><td class="t-caption">64% hold</td></tr>
+          <tr><td>Conservative TP (0.5x)</td><td><strong class="t-subheading" style="font-family:var(--font-display);">2660.00</strong></td><td><span class="pill pill-success">79% reached</span></td></tr>
+          <tr><td>Main TP (1.0x)</td><td><strong class="t-subheading" style="font-family:var(--font-display);">2664.00</strong></td><td class="t-caption">56% reached</td></tr>
+          <tr><td>Stretch TP (2.0x)</td><td><strong class="t-subheading" style="font-family:var(--font-display);">2672.00</strong></td><td class="t-caption">24% reached</td></tr>
+          <tr><td>Invalidation SL (opposite IB)</td><td><strong class="t-subheading" style="font-family:var(--font-display);">2647.50</strong></td><td><span class="pill pill-error">32% double break</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack-md">
+      <button type="button" class="btn btn-primary btn-full" onclick="showToast('levels__copy-toast','Copied: Entry 2656.50 · TP1 2660.00 · TP2 2664.00 · SL 2647.50')">Copy levels for broker platform</button>
+      <a class="btn btn-secondary btn-full" href="#log-trade">Log this trade once closed</a>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#extensions">Back to extensions</a>
+      <a class="t-caption" href="#breakout-odds">Back to breakout odds</a>
+      <a class="t-caption" href="#markets">All markets</a>
+    </div>
+  </section>
+</div>
+<div class="toast" id="levels__copy-toast" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="t-caption" data-toast-msg>Levels copied.</span></div>
+</section>
+
+<section class="app-screen" id="view-extensions-error" data-slug="extensions-error" data-title="Extension Stats Unavailable" aria-label="Extension Stats Unavailable">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-heading">Extension stats unavailable</h1>
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Today's 12-bar IB range has not closed yet</strong>
+        <p class="t-caption">Projected 0.5x, 1.0x, and 2.0x levels unlock the minute the 12th five-minute candle closes (or if our data feed briefly dropped, retry below).</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#breakout-odds">Return to breakout odds</a>
+      <a class="btn btn-secondary btn-full" href="#extensions">Retry loading extensions</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-trade-log-loading" data-slug="trade-log-loading" data-title="Loading Trade Log" aria-label="Loading Trade Log">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading trade log">
+    <div class="stack-sm">
+      <div class="skel-lg" style="width:42%;"></div>
+      <div class="skel" style="width:65%;"></div>
+    </div>
+    <div class="stack-md">
+      <div class="card stack-sm"><div class="skel" style="width:48%;"></div><div class="skel" style="width:74%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:52%;"></div><div class="skel" style="width:70%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:44%;"></div><div class="skel" style="width:66%;"></div></div>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#trade-log">View loaded Trade Log (13)</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-trade-log" data-slug="trade-log" data-title="My Trade Log" aria-label="My Trade Log">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">My trade log</h1>
+      <p class="t-caption">14 logged trades this quarter across XAUUSD and NAS100.</p>
+    </div>
+    <div class="stack-md">
+      <a class="list-row" href="#personal-delta">
+        <div><strong>XAUUSD · Initial Balance</strong><div class="t-caption">27 Nov · Held to 1.0x TP without adjustments</div></div>
+        <span class="pill pill-success"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>+1.4R</span>
+      </a>
+      <a class="list-row" href="#personal-delta">
+        <div><strong>NAS100 · Opening Range Breakout</strong><div class="t-caption">25 Nov · Cut early (FOLO), later hit 1.0x TP</div></div>
+        <span class="pill pill-error"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>+0.2R</span>
+      </a>
+      <a class="list-row" href="#personal-delta">
+        <div><strong>XAUUSD · Initial Balance</strong><div class="t-caption">24 Nov · Held cleanly to invalidation SL</div></div>
+        <span class="pill">-1.0R</span>
+      </a>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#personal-delta">Open Personal vs. Market Delta</a>
+      <a class="btn btn-secondary btn-full" href="#log-trade">Log a new trade</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-trade-log-empty" data-slug="trade-log-empty" data-title="Empty Trade Log" aria-label="Empty Trade Log">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-8);">
+    <div class="card stack-lg">
+      <h1 class="t-heading">No trades logged yet</h1>
+      <p class="t-body">Log your first trade and whether you held to TP or SL. After 10 trades Bàjāng compares your real results against the setup's historical odds.</p>
+      <a class="btn btn-primary btn-full" href="#log-trade">Log your first trade</a>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#breakout-odds">Check setup odds first</a>
+      <a class="t-caption" href="#trade-log">Back to trade log</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-personal-delta" data-slug="personal-delta" data-title="Personal vs. Market Delta" aria-label="Personal vs. Market Delta">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Personal vs. Market Delta</h1>
+      <p class="t-caption">Your 14 logged XAUUSD IB trades compared against the 6-month historical baseline.</p>
+    </div>
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><span class="t-display">56%</span><span class="t-caption">Market 1.0x baseline</span></div>
+      <div class="stat-tile"><span class="t-display" style="color:var(--color-success);">55%</span><span class="t-caption">Held rules (9 trades)</span></div>
+      <div class="stat-tile"><span class="t-display" style="color:var(--color-error);">20%</span><span class="t-caption">Cut early (5 trades)</span></div>
+      <div class="stat-tile"><span class="t-display">+3.1R</span><span class="t-caption">Quarter net result</span></div>
+    </div>
+    <div class="card stack-sm">
+      <h2 class="t-subheading">Mid-trade execution finding</h2>
+      <p class="t-body">Three of your five early exits went on to hit 1.0x TP without touching your SL. When you held without mid-trade adjustments, your results tracked within 1 point of the market baseline.</p>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#log-trade">Log a new trade</a>
+      <a class="btn btn-secondary btn-full" href="#markets">Done for today, return to markets</a>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#trade-log">Back to trade list</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-log-trade-done" data-slug="log-trade-done" data-title="Trade Saved" aria-label="Trade Saved">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-8);">
+    <div class="banner banner-success" role="status">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+      <div class="stack-sm">
+        <h1 class="t-heading">Trade logged (+1.0R · Held rules)</h1>
+        <p class="t-caption">Your XAUUSD Initial Balance delta now reflects 15 logged trades this quarter.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#personal-delta">View updated Personal Delta</a>
+      <a class="btn btn-secondary btn-full" href="#log-trade">Log another trade</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-log-trade" data-slug="log-trade" data-title="Log a Trade" aria-label="Log a Trade">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Log a trade</h1>
+      <p class="t-caption">20 seconds after your broker order closes. Honest rule tracking drives your delta.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="log-trade-done">
+      <div class="field">
+        <label for="log_trade__lt-setup">Market &amp; setup</label>
+        <select class="input" id="log_trade__lt-setup">
+          <option selected>XAUUSD · Initial Balance (12-bar)</option>
+          <option>NAS100 · Opening Range Breakout</option>
+          <option>EURUSD · Al Brooks 18-Bar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="log_trade__lt-rules">Did you hold to TP or SL without mid-trade adjustments?</label>
+        <select class="input" id="log_trade__lt-rules">
+          <option selected>Yes, held to TP or SL</option>
+          <option>No, exited early before TP (FOLO / anxiety)</option>
+          <option>No, moved SL or added positions</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="log_trade__lt-r">Outcome (R multiple)</label>
+        <input class="input" id="log_trade__lt-r" type="text" value="+1.0R" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Save trade to journal</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#personal-delta">Cancel and view delta</a>
+      <a class="t-caption" href="#trade-log">Back to trade log</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-save-failed" data-slug="save-failed" data-title="Save Failed" aria-label="Save Failed">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log" aria-current="page">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-heading">Could not save your trade</h1>
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Network connection dropped before saving</strong>
+        <p class="t-caption">Every value you typed is still preserved below so you never lose a trade entry.</p>
+      </div>
+    </div>
+    <form class="card stack-lg" data-target-slug="log-trade-done">
+      <div class="field"><label for="save_failed__sf-s">Market &amp; setup</label><input class="input" id="save_failed__sf-s" type="text" value="XAUUSD · Initial Balance (12-bar)" readonly></div>
+      <div class="field"><label for="save_failed__sf-r">Held rules?</label><input class="input" id="save_failed__sf-r" type="text" value="Yes, held to TP or SL" readonly></div>
+      <div class="field"><label for="save_failed__sf-o">Outcome</label><input class="input" id="save_failed__sf-o" type="text" value="+1.0R" readonly></div>
+      <button type="submit" class="btn btn-primary btn-full">Retry saving trade</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#log-trade">Edit trade entry</a>
+      <a class="t-caption" href="#trade-log">Back to trade log</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-filters" data-slug="filters" data-title="Condition Filters" aria-label="Condition Filters">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Slice setup by today's conditions</h1>
+      <p class="t-caption">Filter XAUUSD Initial Balance by calendar and session so you never trade generic average win rates.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="filtered-odds">
+      <div class="field">
+        <label for="filters__f-day">Day of the week</label>
+        <select class="input" id="filters__f-day">
+          <option>All weekdays</option><option>Monday</option><option selected>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filters__f-wk">Week of the year / month</label>
+        <select class="input" id="filters__f-wk">
+          <option selected>All weeks</option><option>Week 1 (NFP week)</option><option>Month-end weeks</option><option>Q4 weeks (40 to 52)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filters__f-ses">Trading session</label>
+        <select class="input" id="filters__f-ses">
+          <option>Asian session</option><option selected>London open</option><option>New York open</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filters__f-rng">Range or overnight gap size</label>
+        <select class="input" id="filters__f-rng">
+          <option>Any range size</option><option selected>Tight IB range (under 10 pts)</option><option>Wide IB range (over 15 pts)</option><option>Overnight gap up</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Apply filters and view odds</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#breakout-odds">Back to unfiltered breakout odds</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-filtered-odds-loading" data-slug="filtered-odds-loading" data-title="Loading Filtered Odds" aria-label="Loading Filtered Odds">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading filtered setup odds">
+    <div class="stack-sm"><div class="skel-lg" style="width:52%;"></div><div class="skel" style="width:78%;"></div></div>
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:82%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:82%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:82%;"></div></div>
+      <div class="stat-tile"><div class="skel-lg" style="width:55%;"></div><div class="skel" style="width:82%;"></div></div>
+    </div>
+    <div class="quiet-row"><a class="t-caption" href="#filtered-odds">View loaded Filtered Odds (19)</a></div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-filtered-odds" data-slug="filtered-odds" data-title="Filtered Setup Odds" aria-label="Filtered Setup Odds">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Filtered odds: XAUUSD IB</h1>
+      <p class="t-caption">Active slice: Tuesdays · London open · Tight IB (&lt; 10 pts) · 28 matching sessions over 1 year.</p>
+    </div>
+    <div class="stat-grid cols-4">
+      <div class="stat-tile"><span class="t-display">75%</span><span class="t-caption">Single break (vs 68%)</span></div>
+      <div class="stat-tile"><span class="t-display" style="color:var(--color-success);">68%</span><span class="t-caption">Hits 1.0x TP (vs 56%)</span></div>
+      <div class="stat-tile"><span class="t-display">25%</span><span class="t-caption">Double break (vs 32%)</span></div>
+      <div class="stat-tile"><span class="t-display">28</span><span class="t-caption">Matching days</span></div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#extensions">View extension targets for this slice</a>
+      <a class="btn btn-secondary btn-full" href="#filters">Adjust condition filters</a>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#set-alert">Turn this slice into a phone alert</a>
+      <a class="t-caption" href="#breakout-odds">Reset to unfiltered odds</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-too-few-days" data-slug="too-few-days" data-title="Too Few Matching Days" aria-label="Too Few Matching Days">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets" aria-current="page">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-8);">
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <h1 class="t-heading">Too few matching days (3 sessions)</h1>
+        <p class="t-body">Combining Week 48 + Tuesday + London + Tight range left only 3 sessions. Widen one filter or extend lookback to 5 years before trusting the odds.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#filters">Widen or reset filters</a>
+      <a class="btn btn-secondary btn-full" href="#breakout-odds">Back to unfiltered breakout odds</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-alerts-loading" data-slug="alerts-loading" data-title="Loading Alerts" aria-label="Loading Alerts">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" aria-busy="true" aria-label="Loading alerts">
+    <div class="stack-sm"><div class="skel-lg" style="width:45%;"></div><div class="skel" style="width:74%;"></div></div>
+    <div class="stack-md">
+      <div class="card stack-sm"><div class="skel" style="width:58%;"></div><div class="skel" style="width:68%;"></div></div>
+      <div class="card stack-sm"><div class="skel" style="width:52%;"></div><div class="skel" style="width:60%;"></div></div>
+    </div>
+    <div class="quiet-row"><a class="t-caption" href="#alerts">View loaded Alerts (21)</a></div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-alerts" data-slug="alerts" data-title="My Setup Alerts" aria-label="My Setup Alerts">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">My setup alerts</h1>
+      <p class="t-caption">Stay off charts during your 9-to-5. Bàjāng alerts you only when a setup crosses your historical odds threshold.</p>
+    </div>
+    <div class="stack-md">
+      <div class="list-row">
+        <div><strong>XAUUSD · London IB (&ge; 70% hold odds)</strong><div class="t-caption">Browser push + email backup · Mon to Thu</div></div>
+        <span class="pill pill-success"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Active</span>
+      </div>
+      <div class="list-row">
+        <div><strong>NAS100 · NY ORB (&ge; 75% 0.5x reach)</strong><div class="t-caption">Email alert · NY open</div></div>
+        <span class="pill pill-success"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Active</span>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#set-alert">Create a new alert rule</a>
+      <a class="btn btn-secondary btn-full" href="#settings">Manage notification channels</a>
+    </div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-alerts-empty" data-slug="alerts-empty" data-title="No Alerts Yet" aria-label="No Alerts Yet">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-8);">
+    <div class="card stack-lg">
+      <div style="display:flex;align-items:center;gap:8px;"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--color-primary)" stroke-width="1.8" aria-hidden="true"><path d="M8 2a4 4 0 0 0-4 4v3l-1.5 2h11L12 9V6a4 4 0 0 0-4-4z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg><h1 class="t-heading">No alerts set yet</h1></div>
+      <p class="t-body">Let Bàjāng watch the session range while you work. Pick a market, a setup, and a minimum historical threshold so you only open charts when odds qualify.</p>
+      <a class="btn btn-primary btn-full" href="#set-alert">Create your first alert</a>
+    </div>
+    <div class="quiet-row">
+      <a class="t-caption" href="#markets">Browse markets</a>
+      <a class="t-caption" href="#alerts">Back to alerts</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-set-alert" data-slug="set-alert" data-title="Set Alert Rule" aria-label="Set Alert Rule">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Set alert rule</h1>
+      <p class="t-caption">Choose your market, statistical threshold, and mobile delivery channel.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="alert-active">
+      <div class="field">
+        <label for="set_alert__sa-m">Market &amp; setup</label>
+        <select class="input" id="set_alert__sa-m"><option selected>XAUUSD · Initial Balance (12-bar)</option><option>NAS100 · Opening Range Breakout</option><option>EURUSD · Al Brooks 18-Bar</option></select>
+      </div>
+      <div class="field">
+        <label for="set_alert__sa-t">Minimum historical probability</label>
+        <select class="input" id="set_alert__sa-t"><option>65% or higher</option><option selected>70% or higher</option><option>75% or higher</option></select>
+      </div>
+      <div class="field">
+        <label for="set_alert__sa-c">Notification channel</label>
+        <select class="input" id="set_alert__sa-c"><option selected>Browser push notification (phone)</option><option>Email alert (works in any browser)</option><option>Webhook URL</option></select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Save and activate alert</button>
+    </form>
+    <div class="quiet-row"><a class="t-caption" href="#alerts">Cancel and return to alerts</a></div>
+    
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-alert-active" data-slug="alert-active" data-title="Alert Active" aria-label="Alert Active">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-6);">
+    <div class="banner banner-success" role="status">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+      <div class="stack-sm">
+        <h1 class="t-heading">Alert is active</h1>
+        <p class="t-body">Close your charts and get back to work. Bàjāng will notify you when XAUUSD Initial Balance forms with at least 70% historical hold odds.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#markets">Return to markets</a>
+      <a class="btn btn-secondary btn-full" href="#alerts">View all active alerts</a>
+    </div>
+    <div class="quiet-row"><a class="t-caption" href="#set-alert">Edit this alert rule</a></div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-alert-failed" data-slug="alert-failed" data-title="Alert Setup Failed" aria-label="Alert Setup Failed">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts" aria-current="page">Alerts</a>
+       <a href="#settings">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <h1 class="t-heading">Alert could not be activated</h1>
+    <div class="banner banner-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-error)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>
+      <div class="stack-sm">
+        <strong class="t-subheading">Mobile browser blocked push notifications</strong>
+        <p class="t-caption">Your rule settings (XAUUSD IB · &ge; 70%) are still saved. Allow notifications in browser settings or switch delivery to email so you never miss a setup.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#set-alert">Fix channel or switch to email</a>
+      <a class="btn btn-secondary btn-full" href="#alerts">Back to alerts</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-settings-saved" data-slug="settings-saved" data-title="Settings Saved" aria-label="Settings Saved">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings" aria-current="page">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg" style="padding-top:var(--space-6);">
+    <div class="banner banner-success" role="status">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--color-success)" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+      <div class="stack-sm">
+        <h1 class="t-heading">Settings saved</h1>
+        <p class="t-caption">Your default session, lookback window, and alert fallback are updated across Bàjāng.</p>
+      </div>
+    </div>
+    <div class="stack-md">
+      <a class="btn btn-primary btn-full" href="#markets">Return to markets</a>
+      <a class="btn btn-secondary btn-full" href="#settings">Back to settings</a>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="app-screen" id="view-settings" data-slug="settings" data-title="Settings" aria-label="Settings">
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="wordmark" href="#markets">Bàjāng</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+       <a href="#trade-log">Journal</a>
+       <a href="#alerts">Alerts</a>
+       <a href="#settings" aria-current="page">Settings</a>
+      
+    </nav>
+  </div>
+</header>
+<div class="page-main">
+  
+  
+  <section class="stack-lg">
+    <div class="stack-sm">
+      <h1 class="t-heading">Settings</h1>
+      <p class="t-caption">Account defaults, notification channels, and visual theme across devices.</p>
+    </div>
+    <form class="card stack-lg" data-target-slug="settings-saved">
+      <div class="field"><label for="settings__st-email">Account email</label><input class="input" id="settings__st-email" type="email" value="dapwol@example.com"></div>
+      <div class="field">
+        <label for="settings__st-ses">Default trading session</label>
+        <select class="input" id="settings__st-ses"><option selected>London open</option><option>New York open</option><option>Asian session</option></select>
+      </div>
+      <div class="field">
+        <label for="settings__st-lb">Default historical lookback</label>
+        <select class="input" id="settings__st-lb"><option>Last 3 months (60 days)</option><option selected>Last 6 months (126 days)</option><option>Last 1 year</option><option>5 years</option></select>
+      </div>
+      <div class="field">
+        <label for="settings__st-notif">Fallback alert channel</label>
+        <select class="input" id="settings__st-notif"><option selected>Email (dapwol@example.com)</option><option>Webhook URL</option><option>Push only</option></select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Save settings</button>
+    </form>
+    <div class="quiet-row">
+      <a class="t-caption" href="#markets">Back to markets</a>
+      <a class="t-caption" href="#welcome">Sign out</a>
+    </div>
+  </section>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  const screens = Array.from(document.querySelectorAll(".app-screen"));
+  const bySlug = new Map(screens.map(function (s) { return [s.dataset.slug, s]; }));
+  const defaultSlug = "welcome";
+
+  function showSlug(rawSlug, pushHash) {
+    const slug = bySlug.has(rawSlug) ? rawSlug : defaultSlug;
+    screens.forEach(function (s) {
+      s.classList.toggle("is-active", s.dataset.slug === slug);
+    });
+    const active = bySlug.get(slug);
+    if (active) {
+      document.title = active.dataset.title + " · Bàjāng";
+    }
+    if (pushHash && location.hash !== "#" + slug) {
+      history.pushState({ slug: slug }, "", "#" + slug);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const slug = a.getAttribute("href").slice(1);
+    if (!bySlug.has(slug)) return;
+    e.preventDefault();
+    showSlug(slug, true);
+  });
+
+  document.addEventListener("submit", function (e) {
+    const form = e.target.closest("form[data-target-slug]");
+    if (!form) return;
+    e.preventDefault();
+    const slug = form.getAttribute("data-target-slug");
+    showSlug(slug, true);
+  });
+
+  window.addEventListener("hashchange", function () {
+    const slug = location.hash.replace(/^#/, "");
+    showSlug(slug || defaultSlug, false);
+  });
+
+  window.showToast = function (id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const txt = el.querySelector("[data-toast-msg]");
+    if (txt && msg) txt.textContent = msg;
+    el.classList.add("is-open");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () {
+      el.classList.remove("is-open");
+    }, 3000);
+  };
+
+  window.toggleModal = function (id, open) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("is-open", Boolean(open));
+  };
+
+  const initial = location.hash.replace(/^#/, "") || defaultSlug;
+  showSlug(initial, false);
+})();
+</script>
+</body>
+</html>
